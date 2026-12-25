@@ -390,3 +390,37 @@ def test_firebase_auth_single_owner_lock(
             "/api/v1/targets", headers={"Authorization": "Bearer valid-owner"}
         )
         assert ok.status_code == 200
+
+
+def test_root_health_and_allowed_origins_cors(
+    tmp_path: Path, monkeypatch: pytest.MonkeyPatch
+) -> None:
+    monkeypatch.setenv(
+        "ALLOWED_ORIGINS",
+        "https://careeros.vercel.app/, http://localhost:3000",
+    )
+    monkeypatch.setenv("STORAGE_BACKEND", "sqlite")
+    monkeypatch.setenv("SQLITE_DB_PATH", str(tmp_path / "cors.db"))
+    monkeypatch.setenv("DEMO_MODE", "false")
+    cfg = AppConfig.from_env()
+    assert cfg.cors_origins == ["https://careeros.vercel.app", "http://localhost:3000"]
+
+    app = create_app(cfg)
+    with TestClient(app) as client:
+        health_resp = client.get(
+            "/health",
+            headers={"Origin": "https://careeros.vercel.app"},
+        )
+        assert health_resp.status_code == 200
+        assert health_resp.json()["status"] == "ok"
+        assert (
+            health_resp.headers.get("access-control-allow-origin")
+            == "https://careeros.vercel.app"
+        )
+
+        blocked_origin_resp = client.get(
+            "/health",
+            headers={"Origin": "https://evil.example"},
+        )
+        assert blocked_origin_resp.status_code == 200
+        assert "access-control-allow-origin" not in blocked_origin_resp.headers

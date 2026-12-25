@@ -20,7 +20,7 @@ services:
       - ./frontend:/app
       - ./content:/content:ro
     environment:
-      - NEXT_PUBLIC_API_BASE_URL=http://localhost:8000
+      - NEXT_PUBLIC_API_URL=http://localhost:8000
     depends_on:
       - backend
 

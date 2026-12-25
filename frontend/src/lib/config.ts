@@ -14,7 +14,10 @@ export interface PublicAppConfig {
 }
 
 export function getPublicConfig(): PublicAppConfig {
-  const rawApiBase = process.env.NEXT_PUBLIC_API_BASE_URL?.trim() ?? "";
+  const rawApiBase =
+    process.env.NEXT_PUBLIC_API_URL?.trim() ||
+    process.env.NEXT_PUBLIC_API_BASE_URL?.trim() ||
+    "";
   const rawAuthMode = process.env.NEXT_PUBLIC_AUTH_MODE?.trim().toLowerCase();
 
   return {

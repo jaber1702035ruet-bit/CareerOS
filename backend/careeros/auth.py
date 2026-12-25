@@ -23,16 +23,10 @@ class AuthenticatedUser(BaseModel):
 def verify_firebase_bearer_token(id_token: str, config: AppConfig) -> dict[str, Any]:
     """Verify a Firebase ID token via firebase-admin or google-auth fallback."""
     try:
-        import firebase_admin  # type: ignore[import-not-found]
         from firebase_admin import auth as firebase_auth  # type: ignore[import-not-found]
+        from careeros.firebase_init import ensure_firebase_app
 
-        if not firebase_admin._apps:
-            options = (
-                {"projectId": config.firebase_project_id}
-                if config.firebase_project_id
-                else None
-            )
-            firebase_admin.initialize_app(options=options)
+        ensure_firebase_app(config=config)
         decoded: dict[str, Any] = firebase_auth.verify_id_token(id_token)
         return decoded
     except ImportError:

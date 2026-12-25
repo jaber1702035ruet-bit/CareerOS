@@ -74,6 +74,7 @@ class AppConfig(BaseModel):
     n8n_webhook_url: str = ""
     n8n_webhook_secret: str = ""
     firebase_project_id: str = ""
+    firebase_service_account_json: str = ""
     google_application_credentials: str = ""
 
     cors_origins: list[str] = Field(
@@ -109,12 +110,15 @@ class AppConfig(BaseModel):
             "firebase" if raw_auth == "firebase" else "local"
         )
 
-        raw_cors = get_env("CORS_ORIGINS")
-        cors_origins = (
-            [origin.strip() for origin in raw_cors.split(",") if origin.strip()]
-            if raw_cors
-            else ["http://localhost:3000", "http://127.0.0.1:3000"]
-        )
+        raw_cors = get_env("ALLOWED_ORIGINS") or get_env("CORS_ORIGINS")
+        if raw_cors:
+            cors_origins = [
+                "*" if origin.strip() == "*" else origin.strip().rstrip("/")
+                for origin in raw_cors.split(",")
+                if origin.strip()
+            ]
+        else:
+            cors_origins = ["http://localhost:3000", "http://127.0.0.1:3000"]
 
         return cls(
             storage_backend=storage_backend,
@@ -143,6 +147,7 @@ class AppConfig(BaseModel):
             n8n_webhook_url=get_env("N8N_WEBHOOK_URL", "") or "",
             n8n_webhook_secret=get_env("N8N_WEBHOOK_SECRET", "") or "",
             firebase_project_id=get_env("FIREBASE_PROJECT_ID", "") or "",
+            firebase_service_account_json=get_env("FIREBASE_SERVICE_ACCOUNT_JSON", "") or "",
             google_application_credentials=get_env("GOOGLE_APPLICATION_CREDENTIALS", "") or "",
             cors_origins=cors_origins,
         )

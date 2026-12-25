@@ -1,0 +1,47 @@
+services:
+  - type: web
+    name: careeros-api
+    runtime: python
+    plan: free
+    rootDir: backend
+    buildCommand: pip install -r requirements.txt
+    startCommand: uvicorn careeros.main:app --host 0.0.0.0 --port $PORT
+    healthCheckPath: /health
+    buildFilter:
+      paths:
+        - backend/**
+    envVars:
+      - key: STORAGE_BACKEND
+        value: sqlite
+      - key: SQLITE_DB_PATH
+        value: ./data/careeros.db
+      - key: DEMO_MODE
+        value: "true"
+      - key: DRY_RUN_MODE
+        value: "true"
+      - key: AUTH_MODE
+        value: local
+      - key: ALLOWED_ORIGINS
+        sync: false
+      - key: ALLOWED_OWNER_EMAIL
+        sync: false
+      - key: PROFILE_LINKEDIN_URL
+        sync: false
+      - key: FIREBASE_PROJECT_ID
+        sync: false
+      - key: FIREBASE_SERVICE_ACCOUNT_JSON
+        sync: false
+      - key: GOOGLE_SHEETS_CORPORATE_ID
+        sync: false
+      - key: GOOGLE_SHEETS_SCHOLARSHIP_ID
+        sync: false
+      - key: GOOGLE_OAUTH_CLIENT_ID
+        sync: false
+      - key: GOOGLE_OAUTH_CLIENT_SECRET
+        sync: false
+      - key: GOOGLE_OAUTH_REFRESH_TOKEN
+        sync: false
+      - key: N8N_WEBHOOK_URL
+        sync: false
+      - key: N8N_WEBHOOK_SECRET
+        sync: false

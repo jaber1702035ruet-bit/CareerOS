@@ -104,7 +104,13 @@ python3 scripts/secret_scan.py
 
 ---
 
-## Deployment Notes
+## Deployment Notes (Render + Vercel + Firebase Spark)
 
-- **Firebase Auth & Cloud Firestore:** `firebase.json`, `firestore.rules`, and `firestore.indexes.json` are included. Update `owner@example.com` in `firestore.rules`, set `AUTH_MODE=firebase` and `STORAGE_BACKEND=firestore` in your backend secret environment, and supply `NEXT_PUBLIC_FIREBASE_*` keys in `frontend/.env.local` (or Vercel/Firebase Hosting environment settings).
-- **Vercel + Cloud Run:** `vercel.json` configures the Next.js frontend in `frontend/` and forwards `/api/v1/*` to your deployed FastAPI container (`backend/Dockerfile`).
+- **Backend (Render Free Blueprint via `render.yaml`):**
+  1. In Render, choose **New → Blueprint** and connect `jaber1702035ruet-bit/CareerOS`.
+  2. Render uses `render.yaml` (`rootDir: backend`, `pip install -r requirements.txt`, `uvicorn careeros.main:app --host 0.0.0.0 --port $PORT`, `healthCheckPath: /health`).
+  3. Set `ALLOWED_ORIGINS` to your Vercel URL (no trailing slash), `AUTH_MODE=firebase`, `STORAGE_BACKEND=firestore`, and paste your Firebase credentials into `FIREBASE_SERVICE_ACCOUNT_JSON`.
+- **Frontend (Vercel Hobby):**
+  1. Import `jaber1702035ruet-bit/CareerOS` into Vercel with **Root Directory = `frontend`**.
+  2. Set `NEXT_PUBLIC_API_URL` to your Render `https://*.onrender.com` URL along with `NEXT_PUBLIC_AUTH_MODE=firebase`, `NEXT_PUBLIC_ALLOWED_OWNER_EMAIL`, `NEXT_PUBLIC_PROFILE_LINKEDIN_URL`, and `NEXT_PUBLIC_FIREBASE_*`.
+- **Firebase Rules:** Update `owner@example.com` in `firestore.rules` before deploying (`firebase deploy --only firestore`).

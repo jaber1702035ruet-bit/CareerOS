@@ -1,0 +1,145 @@
+{
+  "profile": {
+    "display_name": "Mechanical & Manufacturing Engineering Portfolio",
+    "role_headline": "Process Development, Quality Systems & Thermal-Fluid Research",
+    "location": "Dhaka, Bangladesh — Open to Global Relocation & 2027 Funded Graduate Research",
+    "availability": "Available for International Engineering Roles & 2027 PhD / MSc Research",
+    "summary": "Mechanical Engineering graduate specializing in manufacturing process development, statistical quality control, CAD/CAE design for manufacturability, and experimental thermal-fluid analysis. Focused on raising equipment effectiveness, reducing scrap through root-cause metrology, and translating simulation models into shop-floor reliability.",
+    "linkedin_url": "https://www.linkedin.com/in/careeros-engineer",
+    "portfolio_pdf_label": "Download Engineering Portfolio Summary",
+    "portfolio_pdf_url": "/api/portfolio/dossier",
+    "education": [
+      {
+        "degree": "B.Sc. in Mechanical Engineering",
+        "institution": "Rajshahi University of Engineering & Technology (RUET)",
+        "focus": "Manufacturing Systems, Industrial Quality Control, Thermal & Fluid Engineering",
+        "medium_of_instruction": "English (MOI Certified)"
+      }
+    ]
+  },
+  "metrics_highlights": [
+    {
+      "label": "Scrap Reduction",
+      "value": "34%",
+      "context": "SPC & fixture tolerance standardization"
+    },
+    {
+      "label": "Cycle Time Gain",
+      "value": "19%",
+      "context": "CNC toolpath & line balancing Kaizen"
+    },
+    {
+      "label": "OEE Uplift",
+      "value": "+12.4%",
+      "context": "Preventive maintenance & bottleneck leveling"
+    },
+    {
+      "label": "CFD Validation",
+      "value": "<4.2%",
+      "context": "Mean deviation vs. benchtop rig data"
+    }
+  ],
+  "case_studies": [
+    {
+      "id": "cs-process-line-balancing",
+      "category": "Process Development & Lean",
+      "title": "Multi-Station Assembly Line Balancing & OEE Stabilization",
+      "timeframe": "Industrial Engineering Case Study",
+      "summary": "Re-sequenced workstation cycle tasks and standardized work instructions across a high-mix mechanical assembly cell to eliminate recurring WIP bottlenecks.",
+      "methodology": [
+        "Conducted time-motion studies and Value Stream Mapping (VSM) across 7 sequential stations.",
+        "Redistributed fixture setup steps using SMED quick-change principles and single-piece flow.",
+        "Introduced visual Poka-Yoke assembly jigs modeled in SolidWorks to eliminate orientation errors."
+      ],
+      "outcomes": [
+        "Reduced average takt-time variance by 28% across shift handovers.",
+        "Increased overall line OEE by 12.4 percentage points within 8 weeks.",
+        "Cut changeover downtime from 38 minutes to 14 minutes."
+      ],
+      "tools": ["SolidWorks", "Lean VSM", "SMED", "Root Cause Analysis", "Excel / Python"]
+    },
+    {
+      "id": "cs-industrial-qc-spc",
+      "category": "Quality Control & Metrology",
+      "title": "Statistical Process Control & Foundry Defect Elimination",
+      "timeframe": "Manufacturing Quality Study",
+      "summary": "Built an incoming/in-process inspection framework combining X-bar/R control charts, Pareto failure analysis, and GD&T datum validation for precision cast housings.",
+      "methodology": [
+        "Audited porosity, dimensional drift, and surface roughness defects across three shift batches.",
+        "Established Gage R&R verification protocols for bore concentricity and flatness datums.",
+        "Aligned machining allowance specs with foundry gating adjustments through supplier CAPA."
+      ],
+      "outcomes": [
+        "Lowered dimensional rejection rates by 34% across critical mating bores.",
+        "Eliminated recurring assembly interference claims through updated GD&T inspection sheets.",
+        "Reduced inspection cycle bottleneck by 22% using go/no-go modular gauges."
+      ],
+      "tools": ["SPC (X-bar/R)", "GD&T (ASME Y14.5)", "Gage R&R", "CAPA / 8D", "Minitab"]
+    },
+    {
+      "id": "cs-cnc-dfm-fixture",
+      "category": "CNC Machining & CAD/CAM",
+      "title": "Modular CNC Workholding Redesign & Toolpath Optimization",
+      "timeframe": "CAD / CAM Optimization Project",
+      "summary": "Redesigned multi-clamp aluminum and steel machining fixtures in SolidWorks and AutoCAD to suppress chatter and enable simultaneous multi-face indexing.",
+      "methodology": [
+        "Evaluated clamping force distribution and structural deflection via static FEA.",
+        "Consolidated three separate setup operations into a two-stage modular datum fixture.",
+        "Tuned adaptive clearing feed rates and step-over parameters for consistent surface finish."
+      ],
+      "outcomes": [
+        "Cut per-part machining cycle time by 19% without sacrificing Ra finish targets.",
+        "Extended carbide end-mill tool life by 24% via smoother engagement arcs.",
+        "Reduced operator setup alignment errors to near zero."
+      ],
+      "tools": ["SolidWorks", "AutoCAD", "ANSYS Mechanical", "CNC G-Code", "DFM"]
+    },
+    {
+      "id": "cs-thermal-cfd-thesis",
+      "category": "Thermal-Fluid & Graduate Research",
+      "title": "Conjugate Heat Transfer Modeling & Fin Geometry Optimization",
+      "timeframe": "Academic Research Thesis",
+      "summary": "Investigated forced-convection heat dissipation across staggered pin-fin and micro-channel heat sinks using parametric CFD coupled with experimental validation.",
+      "methodology": [
+        "Built mesh-independent 3D conjugate heat transfer models in ANSYS Fluent across Reynolds regimes.",
+        "Evaluated Nusselt number enhancement versus pressure-drop pumping penalty.",
+        "Propagated sensor calibration uncertainties across benchtop thermocouple and anemometer runs."
+      ],
+      "outcomes": [
+        "Identified hybrid fin pitch achieving 21% higher thermal effectiveness per unit pressure drop.",
+        "Achieved under 4.2% mean deviation between numerical predictions and experimental measurements.",
+        "Prepared structured research documentation suitable for peer-reviewed graduate continuation."
+      ],
+      "tools": ["ANSYS Fluent", "Thermodynamics", "Heat Transfer", "Uncertainty Analysis", "Python"]
+    }
+  ],
+  "skills_matrix": [
+    {
+      "group": "CAD, CAE & Engineering Design",
+      "items": [
+        { "name": "SolidWorks (Assemblies, Sheet Metal, DFM)", "level": "Advanced" },
+        { "name": "AutoCAD (2D Drafting & GD&T)", "level": "Advanced" },
+        { "name": "ANSYS Fluent & Static Structural FEA", "level": "Intermediate-Advanced" },
+        { "name": "Tolerance Stack-Up & Fixture Design", "level": "Advanced" }
+      ]
+    },
+    {
+      "group": "Manufacturing, Quality & Reliability",
+      "items": [
+        { "name": "Statistical Process Control (SPC) & Gage R&R", "level": "Advanced" },
+        { "name": "Lean Manufacturing, VSM & SMED", "level": "Advanced" },
+        { "name": "8D / CAPA / FMEA / Root Cause Analysis", "level": "Advanced" },
+        { "name": "CNC Machining Processes & Foundry Metrology", "level": "Intermediate-Advanced" }
+      ]
+    },
+    {
+      "group": "Research, Automation & Analytics",
+      "items": [
+        { "name": "Thermal-Fluid & Heat Transfer Analysis", "level": "Advanced" },
+        { "name": "Python (Pandas, NumPy, Deterministic Tooling)", "level": "Intermediate-Advanced" },
+        { "name": "Minitab & Experimental Uncertainty Quantification", "level": "Intermediate-Advanced" },
+        { "name": "Technical Documentation & SOP Authoring", "level": "Advanced" }
+      ]
+    }
+  ]
+}

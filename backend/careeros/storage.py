@@ -807,18 +807,16 @@ class SQLiteStorage(StorageRepository):
 class FirestoreStorage(StorageRepository):
     """Cloud Firestore adapter compatible with firestore.rules and firestore.indexes.json."""
 
-    def __init__(self, project_id: str = "") -> None:
+    def __init__(self, project_id: str = "", config: AppConfig | None = None) -> None:
         try:
-            import firebase_admin  # type: ignore[import-not-found]
             from firebase_admin import firestore  # type: ignore[import-not-found]
+            from careeros.firebase_init import ensure_firebase_app
         except ImportError as exc:
             raise RuntimeError(
                 "firebase-admin is required when STORAGE_BACKEND=firestore"
             ) from exc
 
-        if not firebase_admin._apps:
-            options = {"projectId": project_id} if project_id else None
-            firebase_admin.initialize_app(options=options)
+        ensure_firebase_app(config=config, project_id=project_id)
         self._db = firestore.client()
 
     def init_schema(self) -> None:
@@ -980,7 +978,10 @@ class FirestoreStorage(StorageRepository):
 def create_storage_repository(config: AppConfig) -> StorageRepository:
     """Instantiate configured SQLite or Firestore storage repository."""
     if config.storage_backend == "firestore":
-        repo: StorageRepository = FirestoreStorage(project_id=config.firebase_project_id)
+        repo: StorageRepository = FirestoreStorage(
+            project_id=config.firebase_project_id,
+            config=config,
+        )
     else:
         repo = SQLiteStorage(db_path=config.sqlite_db_path)
     repo.init_schema()
