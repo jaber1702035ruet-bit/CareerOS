@@ -1,0 +1,46 @@
+# Environment & Secret Files
+.env
+.env.local
+.env.*.local
+*.pem
+*.key
+service-account*.json
+firebase-adminsdk*.json
+credentials*.json
+token*.json
+
+# Databases & Local State
+*.db
+*.sqlite
+*.sqlite3
+backend/data/
+
+# Python
+__pycache__/
+*.py[cod]
+*$py.class
+.venv/
+venv/
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+dist/
+build/
+*.egg-info/
+
+# Node / Next.js
+frontend/node_modules/
+frontend/.next/
+frontend/out/
+frontend/build/
+.vercel/
+.firebase/
+firebase-debug.log*
+npm-debug.log*
+
+# OS / IDE / QA Artifacts
+.DS_Store
+Thumbs.db
+*.log
+playwright-report/
+test-results/

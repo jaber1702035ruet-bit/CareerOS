@@ -1,0 +1,43 @@
+rules_version = '2';
+
+service cloud.firestore {
+  match /databases/{database}/documents {
+    // Single-user lock: replace owner@example.com during Firebase deploy or manage via backend Admin SDK.
+    function isSingleOwner() {
+      return request.auth != null
+        && request.auth.token.email_verified == true
+        && request.auth.token.email == 'owner@example.com';
+    }
+
+    match /targets/{targetId} {
+      allow read, write: if isSingleOwner();
+    }
+
+    match /drafts/{draftId} {
+      allow read, write: if isSingleOwner();
+    }
+
+    match /send_logs/{logId} {
+      // Append-only send log integrity: allow create and read, deny update/delete from client
+      allow read, create: if isSingleOwner();
+      allow update, delete: if false;
+    }
+
+    match /interview_preps/{prepId} {
+      allow read, write: if isSingleOwner();
+    }
+
+    match /settings/{docId} {
+      allow read, write: if isSingleOwner();
+    }
+
+    match /sync_events/{eventId} {
+      allow read, create: if isSingleOwner();
+      allow update, delete: if false;
+    }
+
+    match /{document=**} {
+      allow read, write: if false;
+    }
+  }
+}
